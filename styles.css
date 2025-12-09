@@ -1,0 +1,373 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Sorts Mill Goudy', serif;
+    background-color: #191919;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Page transitions */
+.page {
+    display: none;
+    min-height: 100vh;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Header styles */
+.header {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #888;
+    font-style: italic;
+}
+
+/* Upload section */
+.upload-section {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.upload-area {
+    border: 2px dashed #474747;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(71, 71, 71, 0.05);
+}
+
+.upload-area:hover {
+    border-color: #888;
+    background: rgba(71, 71, 71, 0.1);
+}
+
+.upload-area.dragover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    color: #888;
+}
+
+.upload-area h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.upload-area p {
+    font-size: 0.95rem;
+    color: #888;
+    margin: 0;
+}
+
+#file-input {
+    display: none;
+}
+
+/* Essays grid */
+.essays-grid {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #888;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+.essay-thumbnail {
+    background: rgba(71, 71, 71, 0.1);
+    border: 1px solid rgba(71, 71, 71, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.essay-thumbnail:hover {
+    background: rgba(71, 71, 71, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.essay-thumbnail h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+.essay-thumbnail p {
+    font-size: 0.9rem;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.essay-date {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Reading page */
+.reading-container {
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: 1px solid #474747;
+    color: #888;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 3rem;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.back-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Essay content styling */
+.reading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: none;
+}
+
+.essay-content {
+    width: 100%;
+    max-width: 900px;
+    font-size: clamp(18px, 3vw, 32px);
+    line-height: 1.6;
+    color: #474747;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 50vh;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.essay-line {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+    transition: all 0.5s ease;
+    text-align: left;
+    width: 100%;
+}
+
+.essay-line.current {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.essay-line.read {
+    color: #474747;
+}
+
+/* Markdown elements within lines */
+.essay-line h1,
+.essay-line h2,
+.essay-line h3 {
+    font-size: 1.2em;
+    margin: 0.5em 0;
+    font-weight: 600;
+}
+
+.essay-line p {
+    margin: 0.5em 0;
+}
+
+.essay-line strong {
+    font-weight: 600;
+}
+
+.essay-line em {
+    font-style: italic;
+}
+
+.essay-line ul,
+.essay-line ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+.essay-line li {
+    margin: 0.25em 0;
+}
+
+/* Smooth scrolling behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .essays-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .reading-container {
+        padding: 1rem;
+    }
+    
+    .essay-content {
+        font-size: 32px;
+    }
+    
+    .back-button {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 2rem 1rem 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .essay-content {
+        font-size: 24px;
+    }
+}
+
+/* Animation for line transitions */
+@keyframes lineFocus {
+    0% {
+        opacity: 0.7;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reading-line.current {
+    animation: lineFocus 0.5s ease-out;
+}
+
+.essay-line.current {
+    animation: lineFocus 0.5s ease-out;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Focus styles for accessibility */
+.upload-area:focus,
+.essay-thumbnail:focus,
+.back-button:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #191919;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #474747;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}

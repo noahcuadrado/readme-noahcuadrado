@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essay Reader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Home Page View -->
+    <div id="home-page" class="page active">
+        <header class="header">
+            <h1>Essay Reader</h1>
+            <p>Read essays with a unique scrolling experience</p>
+        </header>
+
+        <div class="essays-grid" id="essays-grid">
+            <!-- Essay thumbnails will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Reading Mode View -->
+    <div id="reading-page" class="page">
+        <div class="reading-container">
+            <button class="back-button" id="back-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Essays
+            </button>
+            <div class="essay-content" id="essay-content">
+                <!-- Essay content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
